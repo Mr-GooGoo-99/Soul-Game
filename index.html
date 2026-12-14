@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Soul Tower - Boss Test</title>
-<style>
+<title>소울 타워 - 보스 테스트</title>
+<스타일>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b10;color:#eee;font-family:Arial,sans-serif}
 #game{position:fixed;inset:0}canvas{display:block}
 #hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 4px #000}
 #playerHud{position:absolute;left:18px;top:16px;width:min(290px,42vw)}
 .label{font-size:12px;letter-spacing:1px;margin:0 0 4px;color:#ddd}
-.bar{height:13px;background:#20242a;border:1px solid #777;border-radius:2px;margin-bottom:8px;overflow:hidden;box-shadow:0 2px 5px #000}
+.bar{높이:13px;배경:#20242a;테두리:1px 솔리드 #777;테두리 반경:2px;마진 하단:8px;오버플로우:숨김;박스 그림자:0 2px 5px #000}
 .fill{height:100%;width:100%;transition:width .12s}
 #hpFill{background:linear-gradient(90deg,#8b1717,#e04438)}#stFill{background:linear-gradient(90deg,#8b9d24,#c6df50)}
 #bossHud{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:min(560px,72vw);text-align:center}
 #bossName{font-size:14px;letter-spacing:2px;margin-bottom:7px;color:#e4d9c7}
-#bossBar{height:16px;border:1px solid #b6a18a;background:#241c1a;box-shadow:0 2px 8px #000}
+#bossBar{높이:16px; 테두리:1px 솔리드 #b6a18a; 배경:#241c1a; 그림자:0 2px 8px #000}
 #bossFill{background:linear-gradient(90deg,#751b17,#c83a2e);width:100%}
 #quick{position:absolute;left:18px;bottom:22px;display:flex;gap:8px;align-items:end}
 .slot{width:58px;height:58px;background:linear-gradient(145deg,#34383d,#11151a);border:1px solid #8b8d8e;box-shadow:0 3px 8px #000;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
@@ -24,7 +24,7 @@
 #hint{position:absolute;right:16px;top:16px;text-align:right;font-size:12px;color:#c5c5c5;line-height:1.6}
 #message{position:absolute;top:22%;left:50%;transform:translateX(-50%);font-size:22px;color:#f0d6a0;letter-spacing:2px;opacity:0;transition:opacity .2s}
 #centerDot{position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:#fff8;transform:translate(-50%,-50%)}
-#inventory,#floorInfo{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,90vw);padding:22px;background:#10151dea;border:1px solid #9c8b6b;box-shadow:0 10px 50px #000;text-align:left;pointer-events:auto}
+#재고,#층정보{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,90vw);padding:22px;background:#10151dea;border:1px solid #9c8b6b;box-shadow:0 10px 50px #000;text-align:left;pointer-events:auto}
 .panelTitle{font-size:22px;color:#e6c98d;margin-bottom:14px}
 .panelText{font-size:14px;line-height:1.9;color:#ddd}
 #closeNote{font-size:12px;color:#aaa;margin-top:14px}
@@ -40,19 +40,19 @@
 <div id="game"></div>
 <div id="hud">
  <div id="playerHud">
-  <div class="label">VITALITY</div><div class="bar"><div class="fill" id="hpFill"></div></div>
-  <div class="label">STAMINA</div><div class="bar"><div class="fill" id="stFill"></div></div>
+  <div class="label">활력</div><div class="bar"><div class="fill" id="hpFill"></div></div>
+  <div class="label">지구력</div><div class="bar"><div class="fill" id="stFill"></div></div>
  </div>
- <div id="hint">WASD 이동 · 마우스/터치 드래그 시점 회전<br>[ 공격 · ; 강공격 · ] 방패 · Shift 구르기<br>Q 포션 · I 인벤토리 · Tab 층 정보</div>
+ <div id="hint">WASD 이동 · 마우스/터치 드래그 지점 회전<br>[ 공격 · ; 강 전면 · ] 방패 · Shift 구르기<br>Q 포션 · I 전체 · 탭 바닥 정보</div>
  <div id="message"></div><div id="centerDot"></div>
  <div id="quick">
   <div class="slot selected"><span class="icon">🧪</span><small>포션 Q</small><b class="count" id="potionCount">4</b></div>
   <div class="slot"><span class="icon">⚔</span><small>직검</small></div>
   <div class="slot"><span class="icon">🛡</span><small>방패 ]</small></div>
  </div>
- <div id="bossHud"><div id="bossName">잿빛 성채의 수문장</div><div class="bar" id="bossBar"><div class="fill" id="bossFill"></div></div></div>
+ <div id="bossHud"><div id="bossName"> 우주빛 성채의 수문장</div><div class="bar" id="bossBar"><div class="fill" id="bossFill"></div></div></div>
  <div id="inventory"><div class="panelTitle">인벤토리 · 상태</div><div class="panelText" id="statsText"></div><div id="closeNote">I 또는 Esc 키로 닫기</div></div>
- <div id="floorInfo"><div class="panelTitle">탑의 층계</div><div class="panelText">현재 층 : 1층 — 잿빛 투기장<br>다음 층 : 2층 — 보급 상점 (테스트 버전에서는 잠김)<br><br>수문장을 쓰러뜨리면 다음 층으로 향하는 길이 열린다.</div><div id="closeNote">Tab 또는 Esc 키로 닫기</div></div>
+ <div id="floorInfo"><div class="panelTitle">탑의 층계</div><div class="panelText">현재 층 : 1층 — 밖빛 투기장<br>다음 층 : 2층 — 보급 창고(테스트 버전에 김)<br><br>수문장을 따라다니면 다음 층으로 향하는 길이를 열다.</div><div id="closeNote">Tab 또는 Esc 키로 닫기</div></div>
 </div>
 <div id="touchControls">
  <div id="stick"><div id="nub"></div></div>
@@ -60,7 +60,7 @@
 </div>
 <script type="module">
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x111820);scene.fog=new THREE.Fog(0x111820,18,48);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x111820); scene.fog = new THREE.Fog(0x111820, 18, 48);
 const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,100);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
 renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
@@ -71,65 +71,65 @@ const fillLight=new THREE.DirectionalLight(0x6684a8,1.2);fillLight.position.set(
 function mat(color,rough=.75,metal=0){return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal})}
 const stone=mat(0x44484b),darkStone=mat(0x292e32),floorMat=mat(0x55514a),gold=mat(0x9a7945,.4,.65),steel=mat(0x89949a,.32,.8),darkSteel=mat(0x343d43,.5,.7),leather=mat(0x493126),cloth=mat(0x263541),skin=mat(0xc08e69),bossCape=mat(0x481f20);
 function box(parent,w,h,d,material,x,y,z,rx=0,ry=0,rz=0){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
-function sphere(parent,r,material,x,y,z,sx=1,sy=1,sz=1){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(r,1),material);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;parent.add(m);return m}
-function capsule(parent,a,b,r,material){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),v=B.clone().sub(A);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,v.length(),8),material);m.position.copy(A.add(B).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());m.castShadow=true;parent.add(m);const s1=sphere(parent,r,material,...a),s2=sphere(parent,r,material,...b);return m}
-const floor=new THREE.Mesh(new THREE.CylinderGeometry(17,17,.8,48),floorMat);floor.position.y=-.45;floor.receiveShadow=true;scene.add(floor);
+함수 sphere(parent,r,material,x,y,z,sx=1,sy=1,sz=1){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(r,1),material);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;parent.add(m);return m}
+함수 capsule(parent, a, b, r, material){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),v=B.clone().sub(A);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,v.length(),8),material);m.position.copy(A.add(B).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());m.castShadow=true;parent.add(m);const s1=sphere(parent,r,material,...a),s2=sphere(parent,r,material,...b);return m}
+const floor = new THREE.Mesh(new THREE.CylinderGeometry(17, 17, .8, 48), floorMat); floor.position.y = -.45; floor.receiveShadow = true; scene.add(floor);
 const ring=new THREE.Mesh(new THREE.TorusGeometry(13,.12,8,80),gold);ring.rotation.x=Math.PI/2;ring.position.y=.02;scene.add(ring);
 for(let i=0;i<16;i++){let a=i*Math.PI/8,x=Math.cos(a)*16,z=Math.sin(a)*16;box(scene,1.4,4,1.4,darkStone,x,1.6,z,0,a,0);box(scene,1.8,.35,1.8,stone,x,3.75,z,0,a,0)}
 for(let i=0;i<28;i++){let a=i*2.4,x=Math.cos(a)*(7+(i%4)*2),z=Math.sin(a)*(7+(i%4)*2);const r=box(scene,.4+(i%3)*.2,.3+(i%2)*.35,.5, i%2?stone:darkStone,x,.05,z,Math.random()*.3,Math.random()*3,Math.random()*.3)}
-// torches
+// 횃불
 for(const p of [[-9,0,-7],[9,0,-7],[-9,0,7],[9,0,7]]){box(scene,.22,2,.22,darkSteel,p[0],1,p[2]);const l=new THREE.PointLight(0xff873d,24,9);l.position.set(p[0],2.2,p[2]);scene.add(l);sphere(scene,.16,mat(0xffa04b,.3),p[0],2.2,p[2])}
 function createHumanoid(isBoss=false){
  const root=new THREE.Group();scene.add(root);
  const scale=isBoss?1.28:1;
  const armor=isBoss?darkSteel:steel, accent=isBoss?gold:leather, tunic=isBoss?bossCape:cloth;
- // torso / pelvis
+ // 몸통 / 골반
  box(root,.72*scale,.82*scale,.38*scale,armor,0,1.48*scale,0);
  box(root,.62*scale,.25*scale,.4*scale,accent,0,1.02*scale,0);
  box(root,.76*scale,.13*scale,.44*scale,gold,0,1.12*scale,.015);
- // chest plates and collar
+ // 가슴 보호대와 칼라
  box(root,.62*scale,.32*scale,.08*scale,steel,0,1.67*scale,.22*scale,-.08,0,0);
  box(root,.28*scale,.18*scale,.12*scale,gold,0,1.92*scale,.12*scale);
- // neck/head
+ // 목/머리
  capsule(root,[0,1.88*scale,0],[0,2.04*scale,0],.12*scale,skin);
  sphere(root,.245*scale,skin,0,2.22*scale,.015,.9,1.05,.85);
  if(isBoss){
-  // closed great helm, visor, crest
+  // 닫힌 대형 투구, 바이저, 문장
   sphere(root,.255*scale,darkSteel,0,2.24*scale,.02,1,1.12,.92);
   box(root,.32*scale,.08*scale,.04*scale,mat(0x14191d),0,2.22*scale,.24*scale);
   for(let i=-1;i<=1;i++)box(root,.025*scale,.035*scale,.02*scale,gold,i*.09*scale,2.22*scale,.27*scale);
-  const crest= new THREE.Mesh(new THREE.ConeGeometry(.12*scale,.36*scale,5),bossCape);crest.position.set(0,2.57*scale,-.02);root.add(crest);
+  const crest = new THREE.Mesh(new THREE.ConeGeometry(.12*scale,.36*scale,5),bossCape); crest.position.set(0,2.57*scale,-.02);root.add(crest);
  }else{
-  // angular simple face and bowl-cut hair
+  // 각진 단순한 얼굴과 바가지 머리
   box(root,.36,.31,.32,skin,0,2.17,.03);
   box(root,.29,.13,.29,mat(0x30231d),0,2.36,0);
   box(root,.34,.08,.34,mat(0x30231d),0,2.29,.015);
   box(root,.045,.045,.025,mat(0x201c19),-.09,2.19,.2);box(root,.045,.045,.025,mat(0x201c19),.09,2.19,.2);
   box(root,.04,.10,.05,skin,0,2.12,.2);
  }
- // shoulders / arms, articulated groups
+ // 어깨/팔, 관절 그룹
  const arms=[];
  for(const side of [-1,1]){
   const arm=new THREE.Group();arm.position.set(side*.47*scale,1.78*scale,0);root.add(arm);
   sphere(arm,.22*scale,armor,0,0,0,1.15,1,.9);
-  capsule(arm,[0,-.08*scale,0],[side*.04*scale,-.43*scale,.02],.115*scale,armor);
+  캡슐(arm,[0,-.08*scale,0],[side*.04*scale,-.43*scale,.02],.115*scale,armor);
   sphere(arm,.13*scale,accent,side*.04*scale,-.43*scale,.02);
-  capsule(arm,[side*.04*scale,-.43*scale,.02],[side*.04*scale,-.75*scale,.08],.085*scale,armor);
+  캡슐(arm,[side*.04*scale,-.43*scale,.02],[side*.04*scale,-.75*scale,.08],.085*scale,armor);
   sphere(arm,.105*scale,armor,side*.04*scale,-.76*scale,.1);
   arms.push(arm);
  }
  const legs=[];
  for(const side of [-1,1]){
   const leg=new THREE.Group();leg.position.set(side*.22*scale,1.02*scale,0);root.add(leg);
-  capsule(leg,[0,0,0],[side*.015*scale,-.43*scale,0],.145*scale,armor);
+  캡슐(leg,[0,0,0],[side*.015*scale,-.43*scale,0],.145*scale,armor);
   sphere(leg,.15*scale,gold,side*.015*scale,-.44*scale,.015);
-  capsule(leg,[side*.015*scale,-.44*scale,.015],[0,-.88*scale,.03],.12*scale,armor);
+  캡슐(leg,[side*.015*scale,-.44*scale,.015],[0,-.88*scale,.03],.12*scale,armor);
   box(leg,.29*scale,.15*scale,.42*scale,darkSteel,0,-.91*scale,.12*scale);
   legs.push(leg);
  }
- // cape
+ // 망토
  const cape=box(root,.62*scale,.88*scale,.08*scale,tunic,0,1.35*scale,-.27*scale,.12,0,0);
- return {root,arms,legs,cape,scale};
+ {root,arms,legs,cape,scale}을 반환합니다
 }
 const player=createHumanoid(false);player.root.position.set(0,0,0);
 const boss=createHumanoid(true);boss.root.position.set(0,0,4.5);
@@ -153,12 +153,12 @@ const clock=new THREE.Clock();
 function showMessage(t){const e=document.getElementById("message");e.textContent=t;e.style.opacity=1;clearTimeout(showMessage.t);showMessage.t=setTimeout(()=>e.style.opacity=0,1200)}
 function updateUI(){
  document.getElementById("hpFill").style.width=(hp/maxHp*100)+"%";document.getElementById("stFill").style.width=(st/maxSt*100)+"%";document.getElementById("bossFill").style.width=(bossHp/bossMax*100)+"%";document.getElementById("potionCount").textContent=potions;
- document.getElementById("statsText").innerHTML=`HP ${Math.round(hp)} / ${maxHp}<br>스테미나 ${Math.round(st)} / ${maxSt}<br>공격력 20 · 방어력 0<br>치명타 확률 5% · 치명타 배율 1.5x<br>보유 포션 ${potions}개<br><br>기본 공격: 스테미나 1/4 소모<br>강공격: 스테미나 1/3 소모 · 피해 1.75배`;
+ document.getElementById("statsText").innerHTML=`HP ${Math.round(hp)} / ${maxHp}<br>스테미나 ${Math.round(st)} / ${maxSt}<br> 처리력 20 · 보유력 0<br>치명타의 5% · 치명타 배율 1.5x<br>보유 포션 ${potions}개<br><br>기본 공격: 스테미나 1/4 소모<br>강 포인터: 스테미나 1/3 소모 · 1.75배`;
 }
 function setPanel(id,on){document.getElementById(id).style.display=on?"block":"none"}
 function distance(){return player.root.position.distanceTo(boss.root.position)}
-function face(obj,target){const d=new THREE.Vector3().subVectors(target,obj.position);obj.rotation.y=Math.atan2(d.x,d.z)}
-function spend(n){if(st<n)return false;st-=n;return true}
+함수 face(obj,target){const d=new THREE.Vector3().subVectors(target,obj.position);obj.rotation.y=Math.atan2(dx,dz)}
+함수 spend(n){if(st<n)return false;st-=n;return true}
 function startAttack(heavy=false){
  if(dead||won||playerState!=="idle"||attackCooldown>0||blocking)return;
  const cost=heavy?maxSt/3:maxSt/4;if(!spend(cost)){showMessage("스테미나 부족");return}
@@ -169,14 +169,14 @@ function dodge(){
  if(dead||won||playerState!=="idle"||!spend(maxSt/10))return;
  const f=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));let x=0,z=0;
  if(keys.KeyW||touchMove.y<-.15){x=-Math.sin(yaw);z=-Math.cos(yaw)}
- else if(keys.KeyS||touchMove.y>.15){x=Math.sin(yaw);z=Math.cos(yaw)}
- else if(keys.KeyA||touchMove.x<-.15){x=-Math.cos(yaw);z=Math.sin(yaw)}
- else if(keys.KeyD||touchMove.x>.15){x=Math.cos(yaw);z=-Math.sin(yaw)}
- else{x=Math.sin(yaw);z=Math.cos(yaw)}
+ 그렇지 않으면 keys.KeyS||touchMove.y>.15인 경우 x=Math.sin(yaw);z=Math.cos(yaw)}
+ 그렇지 않으면 (keys.KeyA||touchMove.x<-.15){x=-Math.cos(yaw);z=Math.sin(yaw)}
+ 그렇지 않으면 (keys.KeyD||touchMove.x>.15){x=Math.cos(yaw);z=-Math.sin(yaw)}
+ 그렇지 않으면 {x=Math.sin(yaw);z=Math.cos(yaw)}
  player.root.userData.dodgeDir=new THREE.Vector3(x,0,z).normalize();playerState="dodge";playerTimer=.55;invuln=.68;
 }
 function usePotion(){if(potions<=0||hp>=maxHp||dead)return;potions--;hp=Math.min(maxHp,hp+42);showMessage("회복 포션");updateUI()}
-function hitBoss(damage,heavy=false){
+함수 hitBoss(damage, heavy=false){
  if(distance()>3.15)return;
  let crit=Math.random()<.05;bossHp=Math.max(0,bossHp-damage*(crit?1.5:1));if(crit)showMessage("치명타!");
  bossState="stagger";bossTimer=heavy?.9:.58;bossAttackHit=true;
@@ -187,14 +187,14 @@ function damagePlayer(dmg,knock=0){
  if(blocking){st=Math.max(0,st-maxSt/8);if(st<=0){blocking=false;showMessage("방패가 무너졌다");}return}
  hp=Math.max(0,hp-dmg);invuln=.45;
  if(knock){const d=new THREE.Vector3().subVectors(player.root.position,boss.root.position).setY(0).normalize();player.root.position.addScaledVector(d,knock)}
- if(hp<=0){dead=true;showMessage("YOU DIED");}
+ if(hp<=0){dead=true;showMessage("당신은 죽었습니다");}
 }
 function bossAttack(){
  const d=distance();if(d>7.5)return;
  const r=Math.random();
  if(r<.38){bossState="slam";bossTimer=1.55;bossAttackHit=false}
- else if(r<.68){bossState="upper";bossTimer=1.05;bossAttackHit=false}
- else if(r<.88){bossState="sweep";bossTimer=1.15;bossAttackHit=false}
+ 그렇지 않으면 (r<.68){bossState="upper";bossTimer=1.05;bossAttackHit=false}
+ 그렇지 않으면 (r<.88){bossState="sweep";bossTimer=1.15;bossAttackHit=false}
  else{bossState="jump";bossTimer=1.45;bossAttackHit=false}
  face(boss.root,player.root.position);
 }
@@ -206,7 +206,7 @@ function movePlayer(dt){
  let z=(keys.KeyS?1:0)-(keys.KeyW?1:0)+touchMove.y;
  const v=new THREE.Vector3(x,0,z);if(v.lengthSq()<.02)return;v.normalize();
  const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
- const dir=forward.multiplyScalar(-v.z).add(right.multiplyScalar(v.x)).normalize();
+ const dir=forward.multiplyScalar(-vz).add(right.multiplyScalar(vx)).normalize();
  const speed=4.4*slowFactor;player.root.position.addScaledVector(dir,dt*speed);player.root.rotation.y=Math.atan2(dir.x,dir.z);
 }
 function animatePlayer(dt){
@@ -224,10 +224,10 @@ function animatePlayer(dt){
 function animateBoss(dt){
  if(won){boss.root.rotation.x=1.25;return}
  if(bossState==="stagger"){bossTimer-=dt;boss.root.rotation.x=.18;if(bossTimer<=0){bossState="idle";boss.root.rotation.x=0;bossTimer=.7}}
- else if(bossState==="dead"){boss.root.rotation.x=1.4}
- else if(bossState==="idle"){
+ 그렇지 않으면 (bossState==="dead"){boss.root.rotation.x=1.4}
+ 그렇지 않으면 (bossState==="idle"){
   bossTimer-=dt;boss.root.rotation.x=Math.sin(clock.elapsedTime*2)*.025;
-  if(bossTimer<=0){if(distance()>2.6){const dir=new THREE.Vector3().subVectors(player.root.position,boss.root.position).setY(0).normalize();boss.root.position.addScaledVector(dir,dt*1.15);face(boss.root,player.root.position)}else bossAttack()}
+  보스 타이머가 0 이하이면, 거리(distance)가 2.6보다 크면, const dir = new THREE.Vector3().subVectors(player.root.position, boss.root.position).setY(0).normalize(); boss.root.position.addScaledVector(dir, dt * 1.15); face(boss.root, player.root.position); } 그렇지 않으면 bossAttack()을 실행합니다.
  }else{
   bossTimer-=dt;const t=1-bossTimer/({slam:1.55,upper:1.05,sweep:1.15,jump:1.45}[bossState]);
   if(bossState==="slam"){bSword.rotation.z=-.8-t*1.7;if(t>.65&&!bossAttackHit){if(distance()<3.5)damagePlayer(30,1.2);bossAttackHit=true}}
@@ -243,7 +243,7 @@ function updateCamera(){
  const offset=new THREE.Vector3(Math.sin(yaw)*cp*camDist,sp*camDist,Math.cos(yaw)*cp*camDist);
  camera.position.copy(target).add(offset);camera.lookAt(target);
 }
-function loop(){
+함수 loop(){
  requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.04);
  movePlayer(dt);animatePlayer(dt);animateBoss(dt);
  if(blocking&&st<=0)blocking=false;
@@ -275,6 +275,6 @@ stick.addEventListener("pointerup",endStick);stick.addEventListener("pointercanc
 function bind(id,down,up=()=>{}){const e=document.getElementById(id);e.addEventListener("pointerdown",ev=>{ev.preventDefault();down()});e.addEventListener("pointerup",up);e.addEventListener("pointercancel",up)}
 bind("tAttack",()=>startAttack());bind("tDodge",dodge);bind("tBlock",()=>blocking=true,()=>blocking=false);bind("tPotion",usePotion);
 addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-updateUI();updateCamera();showMessage("잿빛 성채의 수문장");loop();
+updateUI();updateCamera();showMessage("빛빛 성채의 수문장");loop();
 </script>
 </body></html>
